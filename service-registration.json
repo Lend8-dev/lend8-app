@@ -37,7 +37,9 @@
             "lend8:amendments:amendments:read",
             "lend8:amendments:amendments:write",
             "lend8:sharing:shares:read",
-            "lend8:sharing:shares:write"
+            "lend8:sharing:shares:write",
+            "lend8:messaging:messages:read",
+            "lend8:messaging:messages:write"
           ],
           "consent_required": false
         },
@@ -60,7 +62,9 @@
               "lend8:amendments:amendments:read",
               "lend8:amendments:amendments:write",
               "lend8:sharing:shares:read",
-              "lend8:sharing:shares:write"
+              "lend8:sharing:shares:write",
+              "lend8:messaging:messages:read",
+              "lend8:messaging:messages:write"
             ]
           },
           {
@@ -76,7 +80,9 @@
               "lend8:criteria:criteria:read",
               "lend8:criteria:criteria:write",
               "lend8:offers:offers:read",
-              "lend8:offers:offers:write"
+              "lend8:offers:offers:write",
+              "lend8:messaging:messages:read",
+              "lend8:messaging:messages:write"
             ]
           }
         ]
