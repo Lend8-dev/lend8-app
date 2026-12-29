@@ -10,6 +10,7 @@ import 'package:sentin8/sentin8.dart';
 
 import '../app_context.dart';
 import '../widgets/json_list.dart';
+import 'deal_detail_page.dart';
 
 /// Mortgages page.
 class MortgagesPage extends StatefulWidget {
@@ -74,11 +75,39 @@ class _MortgagesPageState extends State<MortgagesPage> {
               ),
             )
           else
-            JsonList(
-              rows: _rows,
-              titleKeys: const <String>['municipality', 'province'],
-              subtitleKeys: const <String>['status', 'amount', 'ltv'],
-              emptyMessage: 'No deals recorded yet.',
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final row in _rows)
+                  ListTile(
+                    title: Text(
+                      '${row['municipality'] ?? '-'}, ${row['province'] ?? '-'}',
+                    ),
+                    subtitle: Text(
+                      '${row['status'] ?? '-'}  ${row['amount'] ?? '-'}  LTV ${row['ltv'] ?? '-'}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      final id = '${row['id'] ?? ''}';
+                      if (id.isEmpty) return;
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => DealDetailPage(mortgageId: id),
+                        ),
+                      );
+                    },
+                  ),
+                if (_rows.isEmpty)
+                  const GlassPanel(
+                    child: Padding(
+                      padding: EdgeInsets.all(Sentin8Spacing.lg),
+                      child: Text(
+                        'No deals recorded yet.',
+                        style: Sentin8Text.bodyMedium,
+                      ),
+                    ),
+                  ),
+              ],
             ),
         ],
       ),

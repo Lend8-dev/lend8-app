@@ -21,6 +21,7 @@ import '../theme.dart';
 import 'amendments_page.dart';
 import 'criteria_page.dart';
 import 'licences_page.dart';
+import 'messages_page.dart';
 import 'mortgages_page.dart';
 import 'offers_page.dart';
 import 'profile_page.dart';
@@ -47,6 +48,7 @@ class _Lend8Nav {
     _NavItem('Offers', Icons.handshake, '/offers'),
     _NavItem('Amendments', Icons.edit_document, '/amendments'),
     _NavItem('Shares', Icons.share, '/shares'),
+    _NavItem('Messages', Icons.forum, '/messages'),
     _NavItem('Licences', Icons.badge, '/licences'),
     _NavItem('Profile', Icons.person, '/profile'),
   ];
@@ -366,6 +368,8 @@ class _PageContent extends StatelessWidget {
         return const AmendmentsPage();
       case '/shares':
         return const SharesPage();
+      case '/messages':
+        return const MessagesPage();
       case '/licences':
         return const LicencesPage();
       case '/profile':

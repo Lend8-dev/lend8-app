@@ -16,7 +16,7 @@ The Lend8 product app: a reading surface over the Lend8 services through the BFF
 
 ## 2. Business Scope
 
-- A broker browses mortgage deals, criteria, offers, amendments, shares, licences and their own profile.
+- A broker browses mortgage deals, criteria, offers, amendments, shares, messages, licences and their own profile.
 - Every page loads its rows through the BFF proxy; the app carries no access token.
 - A new sign-in without a person record renders the empty state with the message to complete registration.
 

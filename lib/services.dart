@@ -21,6 +21,7 @@ class Lend8Services {
   final BffApiClient criteria;
   final BffApiClient amendments;
   final BffApiClient sharing;
+  final BffApiClient messaging;
 
   Lend8Services._({
     required this.accounts,
@@ -29,6 +30,7 @@ class Lend8Services {
     required this.criteria,
     required this.amendments,
     required this.sharing,
+    required this.messaging,
   });
 
   /// Build the per-service BFF clients for one tenant session.
@@ -51,6 +53,7 @@ class Lend8Services {
       criteria: client('lend8-criteria'),
       amendments: client('lend8-amendments'),
       sharing: client('lend8-sharing'),
+      messaging: client('lend8-messaging'),
     );
   }
 }
