@@ -1,0 +1,86 @@
+{
+  "vertical": "lend8",
+  "services": [],
+  "apps": [
+    {
+      "slug": "app",
+      "web_dir": "build/web",
+      "listing": {
+        "app_name": "Lend8",
+        "app_slug": "lend8-app",
+        "description": "Lend8 product app - browse mortgage deals, publish lender criteria, post and review offers, record amendments and share deals, all through the Sentin8 BFF proxy.",
+        "supports_dcr": true,
+        "visibility": "public",
+        "status": "published",
+        "oauth_defaults": {
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "response_types": [
+            "code"
+          ],
+          "token_endpoint_auth_method": "none",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "lend8:accounts:persons:read",
+            "lend8:accounts:persons:write",
+            "lend8:accounts:licences:read",
+            "lend8:mortgages:mortgages:read",
+            "lend8:mortgages:mortgages:write",
+            "lend8:criteria:criteria:read",
+            "lend8:criteria:criteria:write",
+            "lend8:offers:offers:read",
+            "lend8:offers:offers:write",
+            "lend8:amendments:amendments:read",
+            "lend8:amendments:amendments:write",
+            "lend8:sharing:shares:read",
+            "lend8:sharing:shares:write"
+          ],
+          "consent_required": false
+        },
+        "roles": [
+          {
+            "name": "lend8-mortgage-broker",
+            "description": "Mortgage broker - creates and posts deals, reviews received offers, records amendments.",
+            "scopes": [
+              "openid",
+              "profile",
+              "email",
+              "lend8:accounts:persons:read",
+              "lend8:accounts:persons:write",
+              "lend8:accounts:licences:read",
+              "lend8:mortgages:mortgages:read",
+              "lend8:mortgages:mortgages:write",
+              "lend8:criteria:criteria:read",
+              "lend8:offers:offers:read",
+              "lend8:offers:offers:write",
+              "lend8:amendments:amendments:read",
+              "lend8:amendments:amendments:write",
+              "lend8:sharing:shares:read",
+              "lend8:sharing:shares:write"
+            ]
+          },
+          {
+            "name": "lend8-mortgage-lender",
+            "description": "Mortgage lender - publishes criteria and posts offers against posted deals.",
+            "scopes": [
+              "openid",
+              "profile",
+              "email",
+              "lend8:accounts:persons:read",
+              "lend8:accounts:licences:read",
+              "lend8:mortgages:mortgages:read",
+              "lend8:criteria:criteria:read",
+              "lend8:criteria:criteria:write",
+              "lend8:offers:offers:read",
+              "lend8:offers:offers:write"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
